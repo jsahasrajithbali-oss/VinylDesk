@@ -9,7 +9,7 @@
   <strong>Your music. Your desktop. Your artwork.</strong>
 </p>
 
-VinylDesk is a customizable macOS desktop music widget that displays the album artwork and track information for your currently playing music.
+VinylDesk is a customizable macOS desktop music widget that displays the album artwork and track information for your currently playing music AND IT IS NOT A DYNAMIC ISLAND.
 
 ## Features
 
