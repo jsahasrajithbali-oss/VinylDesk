@@ -185,7 +185,8 @@ struct DesktopWidgetView: View {
                 NSApplication.shared.terminate(nil)
             }
         }
-        .animation(.easeInOut(duration: 0.2), value: settings.widgetSize)
+        .animation(.easeInOut(duration: 0.2), value: settings.widgetWidth)
+        .animation(.easeInOut(duration: 0.2), value: settings.widgetHeight)
         .animation(.easeInOut(duration: 0.2), value: settings.cornerRadius)
         .animation(.easeInOut(duration: 0.2), value: settings.widgetOpacity)
     }

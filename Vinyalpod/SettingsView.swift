@@ -120,6 +120,27 @@ struct SettingsView: View {
                     Text("Large").tag("Large")
                 }
                 .pickerStyle(.segmented)
+                .onChange(of: settings.widgetSize) { _, newValue in
+                    settings.applyPresetSize(newValue)
+                }
+
+                valueSlider(
+                    "Width",
+                    value: $settings.widgetWidth,
+                    range: 220...700,
+                    format: "%.0f pt"
+                )
+
+                valueSlider(
+                    "Height",
+                    value: $settings.widgetHeight,
+                    range: 280...900,
+                    format: "%.0f pt"
+                )
+
+                Text("Adjust width and height independently. Changes apply immediately.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             settingGroup("Transparency") {

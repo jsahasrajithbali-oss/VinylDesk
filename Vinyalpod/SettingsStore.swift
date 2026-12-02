@@ -15,6 +15,14 @@ final class SettingsStore: ObservableObject {
         didSet { defaults.set(widgetOpacity, forKey: "widgetOpacity") }
     }
 
+    @Published var widgetWidth: Double {
+        didSet { defaults.set(widgetWidth, forKey: "widgetWidth") }
+    }
+
+    @Published var widgetHeight: Double {
+        didSet { defaults.set(widgetHeight, forKey: "widgetHeight") }
+    }
+
     @Published var cornerRadius: Double {
         didSet { defaults.set(cornerRadius, forKey: "cornerRadius") }
     }
@@ -72,13 +80,20 @@ final class SettingsStore: ObservableObject {
     }
 
     var widgetDimensions: CGSize {
-        switch widgetSize {
+        CGSize(width: widgetWidth, height: widgetHeight)
+    }
+
+    func applyPresetSize(_ preset: String) {
+        switch preset {
         case "Small":
-            return CGSize(width: 280, height: 360)
+            widgetWidth = 280
+            widgetHeight = 360
         case "Large":
-            return CGSize(width: 440, height: 560)
+            widgetWidth = 440
+            widgetHeight = 560
         default:
-            return CGSize(width: 360, height: 460)
+            widgetWidth = 360
+            widgetHeight = 460
         }
     }
 
@@ -91,7 +106,22 @@ final class SettingsStore: ObservableObject {
     }
 
     init() {
-        widgetSize = defaults.string(forKey: "widgetSize") ?? "Medium"
+        let savedWidgetSize = defaults.string(forKey: "widgetSize") ?? "Medium"
+        widgetSize = savedWidgetSize
+
+        let presetDimensions: (width: Double, height: Double)
+        switch savedWidgetSize {
+        case "Small":
+            presetDimensions = (280, 360)
+        case "Large":
+            presetDimensions = (440, 560)
+        default:
+            presetDimensions = (360, 460)
+        }
+
+        widgetWidth = defaults.object(forKey: "widgetWidth") as? Double ?? presetDimensions.width
+        widgetHeight = defaults.object(forKey: "widgetHeight") as? Double ?? presetDimensions.height
+
         widgetOpacity = defaults.object(forKey: "widgetOpacity") as? Double ?? 1.0
         cornerRadius = defaults.object(forKey: "cornerRadius") as? Double ?? 23
         showShadow = defaults.object(forKey: "showShadow") as? Bool ?? true
@@ -115,6 +145,8 @@ final class SettingsStore: ObservableObject {
 
     func resetToDefaults() {
         widgetSize = "Medium"
+        widgetWidth = 360
+        widgetHeight = 460
         widgetOpacity = 1.0
         cornerRadius = 23
         showShadow = true
