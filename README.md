@@ -1,5 +1,7 @@
 # VinylDesk
 
+<img width="3420" height="2214" alt="Pasted 2026-12-02 at 2 41 43 PM" src="https://github.com/user-attachments/assets/c0a25805-e85a-4a32-bae8-017a811803f6" />
+
 
 
 
