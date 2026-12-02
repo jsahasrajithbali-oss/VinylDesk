@@ -1,5 +1,8 @@
 # VinylDesk
 
+
+
+
 <p align="center">
   <strong>Your music. Your desktop. Your artwork.</strong>
 </p>
